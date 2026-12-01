@@ -267,6 +267,155 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- REVIEW.md support — 2026.12.1 -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">📋</span>
+    <div class="card-title">
+      <h3>REVIEW.md 지원 — 리뷰 기준을 파일로 고정<span class="new-dot"></span></h3>
+      <p>저장소 루트에 REVIEW.md를 두면 /code-review가 그 기준을 그대로 따름. 팀 리뷰 가이드라인을 코드로 관리할 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">코드리뷰</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p>로컬 리뷰 실행 시 저장소 기본 브랜치의 루트 <code>REVIEW.md</code>를 자동으로 읽어서 리뷰 기준으로 적용함. 팀마다 다른 체크리스트나 규칙을 파일 하나로 통일할 수 있음.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 저장소 루트에 REVIEW.md 만들기</span>
+<span class="c-g">echo "## 리뷰 기준\n- 보안 취약점 최우선\n- 테스트 커버리지 80% 이상" > REVIEW.md</span>
+
+<span class="c-d"># 이후 /code-review 실행 시 자동으로 REVIEW.md 기준 적용</span>
+<span class="c-p">/code-review</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Workflow 에이전트 개별 중단 — 2026.12.1 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🛑</span>
+    <div class="card-title">
+      <h3>Workflow 에이전트 개별 중단 — 하나만 멈춰도 나머지는 계속<span class="new-dot"></span></h3>
+      <p>워크플로 실행 중 특정 에이전트 하나만 골라서 멈출 수 있음. 나머지 에이전트는 그대로 돌아감.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p>멀티 에이전트 워크플로를 돌리다가 특정 에이전트만 문제가 생겼을 때, 전체를 다 멈추지 않아도 됨. 해당 에이전트만 선택해서 중단하고 나머지는 계속 실행할 수 있음.</p>
+    <h4>언제 쓰면 좋아?</h4>
+    <ul>
+      <li>병렬로 돌리는 에이전트 중 하나가 무한 루프에 빠졌을 때</li>
+      <li>특정 작업만 취소하고 싶은데 전체 워크플로는 살려야 할 때</li>
+      <li>에이전트 뷰(<code>claude agents</code>)에서 개별 에이전트 상태 확인 후 선택 중단</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP — 2026.12.1 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⚡</span>
+    <div class="card-title">
+      <h3>CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP — PowerShell 파서 중복 실행 차단<span class="new-dot"></span></h3>
+      <p>느린 PowerShell 파서가 재시도 전에 먼저 종료되도록 강제. 두 파서가 겹쳐서 실행되는 거 차단.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">환경변수</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p>PowerShell 파서가 느려서 재시도가 시작될 때 기존 파서가 아직 실행 중인 경우가 있음. 이 환경변수를 켜면 재시도 전에 기존 파서를 먼저 종료시켜서 두 개가 동시에 돌아가는 걸 막음.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># .env 또는 셸 프로파일에 추가</span>
+<span class="c-b">CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP</span>=<span class="c-g">1</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 보류 메시지 만료 알림 — 2026.12.1 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⏰</span>
+    <div class="card-title">
+      <h3>보류 메시지 만료 알림 — 답 못 받은 메시지 사라지면 바로 알려줌<span class="new-dot"></span></h3>
+      <p>다른 세션에서 보낸 보류 메시지가 답장 없이 만료되면 알림이 뜸. 조용히 사라지는 거 이제 차단.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">크로스 세션</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p>크로스 세션 메시지 기능으로 다른 세션에 메시지를 보냈는데 수신 세션이 답을 안 하고 메시지가 만료될 경우, 발신 측에서 만료 알림을 받을 수 있음. 메시지가 처리됐는지 안 됐는지 이제 확인 가능.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- claude plugin validate Runs 목록 — 2026.12.1 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔍</span>
+    <div class="card-title">
+      <h3>claude plugin validate Runs 목록 — 플러그인이 실행하는 명령·서버 한눈에<span class="new-dot"></span></h3>
+      <p>validate 실행 시 플러그인 파일이 명시한 커맨드와 서버 목록을 Runs 섹션으로 출력. 플러그인이 뭘 실행하는지 미리 파악 가능.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">플러그인</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p><code>claude plugin validate</code> 실행 시 해당 플러그인이나 마켓플레이스 파일에 명시된 커맨드와 서버의 <strong>Runs 목록</strong>이 함께 출력됨. 플러그인 설치 전에 뭘 실행하는지 미리 확인할 수 있어서 보안 검토에 유용함.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 플러그인 검증 + Runs 목록 확인</span>
+<span class="c-p">claude plugin validate</span> <span class="c-g">my-plugin</span>
+
+<span class="c-d"># JSON으로 출력 (mod 등록 이름도 포함)</span>
+<span class="c-p">claude plugin validate</span> <span class="c-o">--json</span> <span class="c-g">my-plugin</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- /plugin Built-in 탭 — 2026.12.1 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔌</span>
+    <div class="card-title">
+      <h3>/plugin Built-in 탭 — 기본 내장 플러그인 목록 + 조직 잠금 상태 표시<span class="new-dot"></span></h3>
+      <p>/plugin 메뉴에 Built-in 탭이 추가됨. 그룹별로 내장 플러그인 목록을 보여주고 조직이 강제로 켜거나 끈 항목도 표시됨.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">플러그인</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p><code>/plugin</code> 메뉴에 <strong>Built-in</strong> 탭이 생겼음. Claude Code에 기본으로 내장된 플러그인들을 그룹별로 확인할 수 있고, 조직 설정으로 강제 활성화/비활성화된 플러그인도 표시됨. 어떤 기능이 내장되어 있는지 한눈에 파악 가능.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 플러그인 메뉴 열기</span>
+<span class="c-p">/plugin</span>
+
+<span class="c-d"># Built-in 탭에서 내장 플러그인 목록 확인</span>
+<span class="c-d"># 조직이 강제 설정한 항목은 잠금 아이콘으로 표시됨</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Mod OpenTelemetry 이벤트 — 2026.12.1 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">📡</span>
+    <div class="card-title">
+      <h3>Mod OTel 이벤트 — 플러그인 이벤트도 OTEL로 수집<span class="new-dot"></span></h3>
+      <p>이제 Mod가 직접 OTel 콜렉터에 이벤트를 보낼 수 있음. claude_code.plugin_event 스팬으로 수집됨.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-blue">OTel</span><span class="tag tag-purple">Mod</span><span class="date">2026.12.1 · v2.1.333</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h
+
 <!-- MCP 서버 스킬 베타 — 2026.11.25 -->
 <div class="card featured" data-cat="dev">
   <div class="card-header" onclick="toggle(this)">
@@ -14100,7 +14249,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.332'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.333'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

@@ -267,6 +267,165 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- claude mcp add --web — 2026. 12. 3. -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🌐</span>
+    <div class="card-title">
+      <h3>claude mcp add --web — 터미널에서 claude.ai 커넥터로 MCP 서버 추가<span class="new-dot"></span></h3>
+      <p>유료 플랜이면 터미널 한 줄로 원격 MCP 서버를 claude.ai 커넥터로 바로 연결할 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-blue">MCP</span><span class="date">2026.12.03 · v2.1.335</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭔데?</h4>
+    <p>기존엔 MCP 서버를 로컬에 직접 띄워야 했는데, 이제 <code>--web</code> 플래그 하나로 원격 MCP 서버를 claude.ai 커넥터로 등록할 수 있음. 유료 플랜 필수.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 원격 MCP 서버를 claude.ai 커넥터로 추가</span>
+<span class="c-p">claude mcp add</span> <span class="c-o">--web</span> <span class="c-g">https://your-mcp-server.example.com</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Tab 자동완성 확대 — 2026. 12. 3. -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⌨️</span>
+    <div class="card-title">
+      <h3>슬래시 명령어 Tab 자동완성 확대 — 더 많은 명령어에서 쓸 수 있음<span class="new-dot"></span></h3>
+      <p>/model, /effort, /mcp, /advisor, /tui, /color 인자까지 Tab으로 완성. 화살표 없이 Enter만 눌러도 바로 실행됨.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-red">자주쓰임</span><span class="date">2026.12.03 · v2.1.335</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어디서 되냐면</h4>
+    <ul>
+      <li><code>/model</code>, <code>/effort</code>, <code>/mcp</code>, <code>/advisor</code>, <code>/tui</code>, <code>/color</code> — 인자 Tab 완성</li>
+      <li><code>/plugin</code>, <code>/config</code> 메뉴 — 타이핑 후 Enter로 바로 실행 (화살표로 행 선택 안 해도 됨)</li>
+    </ul>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 모델 이름 Tab으로 자동완성</span>
+<span class="c-p">/model</span> <span class="c-g">opus</span><span class="c-o">[Tab]</span>
+
+<span class="c-d"># 에포트 레벨 Tab으로 선택</span>
+<span class="c-p">/effort</span> <span class="c-g">hi</span><span class="c-o">[Tab]</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 파일 경로 클릭해서 파일 보기 — 2026. 12. 3. -->
+<div class="card featured" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🖱️</span>
+    <div class="card-title">
+      <h3>파일 경로 클릭 → 옆에서 파일 열기 — 채팅 보면서 코드도 같이<span class="new-dot"></span></h3>
+      <p>풀스크린 모드에서 Claude 답변이나 툴 행의 파일 경로를 클릭하면 해당 파일이 채팅 옆에 바로 열림. 해당 줄로 자동 스크롤까지.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-red">자주쓰임</span><span class="tag tag-purple">UI</span><span class="date">2026.12.03 · v2.1.335</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>조건</h4>
+    <ul>
+      <li>VS Code 밖 풀스크린 모드일 것</li>
+      <li>git 저장소 안에 있을 것</li>
+      <li>터미널 너비 110컬럼 이상일 것</li>
+    </ul>
+    <h4>이게 왜 좋냐면</h4>
+    <p>Claude가 "파일 A의 42번째 줄을 고쳤어요" 하면 그 경로를 클릭하는 순간 오른쪽에 파일이 열리고 42번째 줄로 바로 스크롤됨. 창 왔다갔다 안 해도 됨.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 클라우드 세션에서 .claude/skills 플러그인 로드 — 2026. 12. 3. -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">☁️</span>
+    <div class="card-title">
+      <h3>클라우드 세션도 .claude/skills 플러그인 로드 — 로컬 세팅이 클라우드까지<span class="new-dot"></span></h3>
+      <p>이제 클라우드 세션에서도 저장소의 .claude/skills 안에 있는 플러그인·Mod를 불러올 수 있음. 단, 훅이 플러그인 폴더 밖으로 ../ 경로 접근하면 차단.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="tag tag-purple">플러그인</span><span class="date">2026.12.03 · v2.1.335</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 달라졌냐면</h4>
+    <p>기존엔 클라우드 세션에서 로컬 플러그인을 못 썼는데, 이제 저장소 안에 <code>.claude/skills/</code> 폴더를 만들어두면 클라우드 세션이 그걸 자동으로 읽음.</p>
+    <h4>보안 주의</h4>
+    <p>훅이 <code>../</code> 같은 경로로 플러그인 폴더 밖을 건드리면 셸 명령 실행이 차단됨. 의도치 않은 접근 방지용.</p>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 저장소 구조 예시</span>
+<span class="c-g">.claude/
+  skills/
+    my-plugin/
+      plugin.ts   </span><span class="c-d"># 클라우드 세션에서도 로드됨</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- /login에서 조직 게이트웨이 IdP 로그인 완료 — 2026. 12. 3. -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔐</span>
+    <div class="card-title">
+      <h3>/login에서 조직 게이트웨이 IdP 로그인 완료 — SSH·Linux 디스플레이 없어도 됨<span class="new-dot"></span></h3>
+      <p>조직 게이트웨이의 IdP 로그인을 /login 명령어에서 바로 완료할 수 있음. SSH나 화면 없는 Linux 환경에서도 작동.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">엔터프라이즈</span><span class="date">2026.12.03 · v2.1.335</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 필요하냐면</h4>
+    <p>조직 게이트웨이를 쓸 때 IdP(Identity Provider) 인증이 필요한데, 기존엔 브라우저가 없는 SSH나 headless Linux에서 로그인이 막혔음. 이제 <code>/login</code>에서 흐름을 완료할 수 있음.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 세션 안에서 조직 게이트웨이 로그인</span>
+<span class="c-p">/login</span>
+
+<span class="c-d"># SSH 환경에서도 동일하게 작동</span>
+<span class="c-g">ssh user@server</span>
+<span class="c-p">/login</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- /claude-api harness-audit — 2026. 12. 3. -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔍</span>
+    <div class="card-title">
+      <h3>/claude-api harness-audit — 구형 에이전트 하네스 코드 자동 점검<span class="new-dot"></span></h3>
+      <p>오래된 모델용으로 짠 에이전트 루프·서브에이전트·컨텍스트 관리 코드를 찾아내고 diff로 수정안까지 제안해줌.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-green">실용적</span><span class="tag tag-purple">개발</span><span class="date">2026.12.03 · v2.1.335</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭘 잡아내냐면</h4>
+    <ul>
+      <li>루프 한도 하드코딩</li>
+      <li>서브에이전트 패턴</li>
+      <li>컨텍스트 관리 코드</li>
+      <li>주입된 리마인더</li>
+      <li>세션 시작 코드</li>
+    </ul>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 에이전트 하네스 코드 감사 실행</span>
+<span class="c-p">/claude-api</span> <span class="c-g">harness-audit</span>
+
+<span class="c-d"># 결과로 diff 형태의 수정 제안이 나옴</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Interrupt 훅 이벤트 — 2026. 12. 3. -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🛑</span>
+    <div class="card-title">
+      <h3>Interrupt 훅 이벤트 — 턴이 중단될 때 누가 멈췄는지까지 알 수 있음<span class="new-dot"></span></h3>
+      <p>턴이 중단되면 Interrupt 훅이 발동하고, 사람·다른 세션·시
+
 <!-- v2.1.334 — 2026. 12. 2. -->
 
 <!-- /model 검색박스 -->
@@ -14412,7 +14571,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.334'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.335'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

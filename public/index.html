@@ -267,6 +267,179 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- v2.1.337 / v2.1.336 -->
+
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🏢</span>
+    <div class="card-title">
+      <h3>Enterprise Admin Console 관리 설정 대폭 확장<span class="new-dot"></span></h3>
+      <p>조직 관리 콘솔에서 훅·상태 표시줄·MCP 서버까지 한 번에 배포. Bedrock·Foundry·Mantle 베이스 URL도 지원.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">엔터프라이즈</span><span class="date">2026.12.04 · v2.1.336</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이제 뭐가 되냐면</h4>
+    <ul>
+      <li>Admin Console에서 설정한 훅과 상태 표시줄이 멤버 세션에 자동 적용됨</li>
+      <li>Bedrock·Mantle·GCP Agent Platform·Foundry 연결에 베이스 URL 지정 가능</li>
+      <li>Bedrock 프록시에 IdP 로그인 연동 — <code>/login</code> 한 번으로 끝</li>
+      <li><code>/status</code>에 AWS 프로파일·로그인 상태 행 추가돼서 현황 한눈에 확인 가능</li>
+      <li>AWS GovCloud는 베이스 URL 없으면 FIPS 엔드포인트 자동 사용</li>
+      <li><code>allowedAdminConsoleOrgUUIDs</code> 설정 추가 — API 키는 허용하면서 콘솔 설정도 동시에 적용 가능</li>
+    </ul>
+    <h4>설정 예시</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># managed settings (조직 관리자가 배포하는 설정)</span>
+<span class="c-p">allowedAdminConsoleOrgUUIDs</span>: [<span class="c-g">"your-org-uuid"</span>]
+
+<span class="c-d"># Bedrock IdP 로그인 (어드민이 콜백 주소 등록 후)</span>
+<span class="c-p">/login</span>  <span class="c-d"># → Bedrock 프록시 IdP 인증 시작</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.336" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- v2.1.337 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔌</span>
+    <div class="card-title">
+      <h3>/plugin install git주소 — 터미널에서 git URL로 플러그인 바로 설치<span class="new-dot"></span></h3>
+      <p><code>git@</code>, <code>https://</code>, <code>owner/repo</code> 형식 모두 OK. 붙여넣으면 바로 설치되고 즉시 사용 가능.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">플러그인</span><span class="date">2026.12.05 · v2.1.337</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>지원하는 주소 형식</h4>
+    <ul>
+      <li><code>git@github.com:owner/repo.git</code> — SSH 주소</li>
+      <li><code>https://github.com/owner/repo</code> — HTTPS 주소</li>
+      <li><code>owner/repo</code> — GitHub 단축 주소</li>
+    </ul>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># HTTPS 주소로 설치</span>
+<span class="c-p">/plugin install</span> <span class="c-g">https://github.com/example/my-plugin</span>
+
+<span class="c-d"># SSH 주소로 설치</span>
+<span class="c-p">/plugin install</span> <span class="c-g">git@github.com:example/my-plugin.git</span>
+
+<span class="c-d"># 단축 형식</span>
+<span class="c-p">/plugin install</span> <span class="c-g">example/my-plugin</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- v2.1.337 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⚡</span>
+    <div class="card-title">
+      <h3>스킬 "백그라운드로 실행" 버튼 — Desktop·클라우드·Remote Control에서도<span class="new-dot"></span></h3>
+      <p>실행 중인 스킬을 대화 중단 없이 뒤로 빼는 버튼이 생겼음. 프론트매터에서 기본값도 고정 가능.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="tag tag-green">실용적</span><span class="date">2026.12.05 · v2.1.337</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이렇게 쓰면 됨</h4>
+    <ul>
+      <li>스킬 실행 중 "Run in background" 버튼 누르면 대화 흐름 그대로 유지하면서 뒤로 전환</li>
+      <li>Desktop·클라우드·Remote Control 세션 모두 지원 (서드파티 프로바이더 제외)</li>
+      <li>스킬 프론트매터에 <code>background: false</code> 쓰면 항상 대화에 고정</li>
+    </ul>
+    <h4>프론트매터 설정</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 스킬 파일 상단에 추가</span>
+<span class="c-g">---</span>
+<span class="c-p">background</span>: <span class="c-o">false</span>  <span class="c-d"># 항상 대화에서 실행 (백그라운드 전환 불가)</span>
+<span class="c-g">---</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- v2.1.337 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🧩</span>
+    <div class="card-title">
+      <h3>Mod 카드에 이미지·박스 — Button 안에 UI 요소 넣기<span class="new-dot"></span></h3>
+      <p>플러그인 UI에서 이제 버튼 하나에 이미지랑 박스를 같이 담을 수 있음. 카드형 컨트롤 만들기 가능.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">플러그인</span><span class="date">2026.12.05 · v2.1.337</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 추가됐냐면</h4>
+    <ul>
+      <li><code>Button</code> 컴포넌트 안에 <code>Box</code>와 <code>Image</code>를 자식 요소로 넣을 수 있음</li>
+      <li>터미널에서 그림+텍스트가 하나의 클릭 가능한 카드처럼 표시됨</li>
+      <li>Mod 패널에서 더 풍부한 UI 표현 가능</li>
+    </ul>
+    <h4>Mod 코드 예시</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d">// Button 안에 Image + Box 조합</span>
+<span class="c-p">$.ui.render</span>({
+  view: <span class="c-g">Button</span>({
+    onClick: () => { <span class="c-d">/* 클릭 핸들러 */</span> },
+    children: [
+      <span class="c-g">Image</span>({ src: <span class="c-o">"preview.png"</span> }),
+      <span class="c-g">Box</span>({ children: [<span class="c-o">"카드 설명"</span>] })
+    ]
+  })
+})</pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- v2.1.337 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔔</span>
+    <div class="card-title">
+      <h3>훅에 built_in MCP 서버 정보 추가 — 내장 서버인지 바로 알 수 있음<span class="new-dot"></span></h3>
+      <p>훅이 MCP 서버 세부 정보를 받을 때 이제 <code>built_in</code> 필드가 같이 옴. Claude Desktop 내장 서버 여부 판별 가능.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">훅</span><span class="tag tag-blue">MCP</span><span class="date">2026.12.05 · v2.1.337</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 중요하냐면</h4>
+    <ul>
+      <li>Claude Desktop은 자체 MCP 서버(명령 실행·컴퓨터 제어 등)를 내장하고 있음</li>
+      <li>훅에서 <code>built_in: true</code>인 서버는 별도 처리 로직 적용 가능</li>
+      <li>외부 MCP 서버와 내장 서버를 구분해서 보안 정책 세분화 가능</li>
+    </ul>
+    <h4>훅에서 확인하는 방법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 훅이 받는 MCP 서버 정보 예시</span>
+{
+  <span class="c-p">"name"</span>: <span class="c-g">"filesystem"</span>,
+  <span class="c-p">"built_in"</span>: <span class="c-o">true</span>,   <span class="c-d"># Claude Desktop 내장 서버면 true</span>
+  <span class="c-p">"url"</span>: <span class="c-g">"..."</span>
+}</pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- v2.1.336 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔍</span>
+    <div class="card-title">
+      <h3>/help 명령어 목록에 검색 — 원하는 명령어 바로 찾기<span class="new-dot"></span></h3>
+      <p><code>/help</code>에서 명령어 이름으로 검색할 수 있게 됨. 검색 필드도 한 줄로 슬림해짐.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-green">실용적</span><span class="date">2026.12.04 · v2.1.336</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이렇게 쓰면 됨</h4>
+    <ul>
+      <li><code>/help</code> 열면 상단에 검색창 등장</li>
+      <li>명령어 이름 타이핑하면 목록 실시간 필터링</li>
+      <li>검색 필드가 박스 형태 → 한 줄 형태로 바뀌어서 더 깔끔</li>
+    </ul>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode
+
 <!-- claude mcp add --web — 2026. 12. 3. -->
 <div class="card" data-cat="dev">
   <div class="card-header" onclick="toggle(this)">
@@ -14571,7 +14744,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.335'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.337'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

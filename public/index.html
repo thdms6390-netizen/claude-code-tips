@@ -267,6 +267,158 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- Account Switch Warning — 2026. 12. 8. -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔄</span>
+    <div class="card-title">
+      <h3>계정·조직 전환 감지 경고 — 다른 계정으로 이어지면 먼저 물어봄<span class="new-dot"></span></h3>
+      <p>대화가 시작된 계정·조직과 다른 곳에서 계속될 때 선택지를 보여줌. 무심코 엉뚱한 계정으로 이어지는 거 방지.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">보안</span><span class="date">2026. 12. 8. · v2.1.339</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이런 상황에 뜸</h4>
+    <p>세션을 시작한 계정·조직과 다른 곳에 연결되려 할 때 터미널에 경고 프롬프트가 나타남. <strong>종료 / 로그인 변경 / 복사본으로 계속</strong> 중 선택할 수 있음.</p>
+    <h4>"다시 묻지 않기" + 완전 비활성화</h4>
+    <ul>
+      <li>다이얼로그에서 <strong>"don't ask again"</strong> 선택 → 이후 같은 상황에서 경고 안 뜸</li>
+      <li>환경변수로 아예 꺼버리기도 가능</li>
+    </ul>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 다이얼로그 완전 비활성화</span>
+<span class="c-b">CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG</span>=<span class="c-g">1</span> claude</pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Remote Control + /background + /fork in Code Mode — 2026. 12. 8. -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🤖</span>
+    <div class="card-title">
+      <h3>Code Mode에 Remote Control·/background·/fork 추가 — 자동화 조합이 완성됨<span class="new-dot"></span></h3>
+      <p>Code Mode 세션에서 Remote Control로 외부 연결, /background로 뒤로 빼기, /fork로 분기까지 전부 쓸 수 있게 됨.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="tag tag-purple">Code Mode</span><span class="date">2026. 12. 8. · v2.1.339</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이제 Code Mode에서 쓸 수 있는 것들</h4>
+    <ul>
+      <li><strong>Remote Control</strong> — 다른 기기에서 Code Mode 세션 연결·조종</li>
+      <li><strong>/background</strong> — Code Mode 작업을 백그라운드로 전환</li>
+      <li><strong>/fork</strong> — 현재 Code Mode 세션에서 분기 세션 생성</li>
+      <li><strong>실행 중 명령어 출력 실시간 보기</strong> — Remote Control 세션에서도 live output 확인 가능</li>
+    </ul>
+    <h4>기존 Code Mode 세션 복원 동작 변경</h4>
+    <p>Code Mode가 꺼진 상태에서 Code Mode 세션을 resume하면, 이전처럼 거절하는 대신 보통 툴 모드로 자동 전환돼서 계속 작업할 수 있음.</p>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># Code Mode 세션에서 바로 fork</span>
+<span class="c-p">/fork</span>
+
+<span class="c-d"># Code Mode 세션을 백그라운드로</span>
+<span class="c-p">/background</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Auto Mode Safety Check 종료 경고 — 2026. 12. 8. -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⚠️</span>
+    <div class="card-title">
+      <h3>Auto Mode 내장 안전 체크 종료 사전 경고 — 서버사이드 체크로 완전 대체됨<span class="new-dot"></span></h3>
+      <p>Anthropic 직접 연결·게이트웨이 세션에서 클라이언트 내장 safety check가 종료된다는 경고가 뜸. 서버사이드 체크가 대신 처리해줌.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">Auto Mode</span><span class="tag tag-purple">보안</span><span class="date">2026. 12. 8. · v2.1.339</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 바뀌는 거야?</h4>
+    <ul>
+      <li>Anthropic 직접 연결 또는 게이트웨이를 쓰는 세션에서 Auto Mode의 <strong>클라이언트 내장 안전 체크가 종료</strong>됨</li>
+      <li>서버사이드 체크가 이를 대체하므로 보안 수준은 유지됨</li>
+      <li>서버사이드 체크를 받지 못하는 세션에는 <strong>별도 경고</strong>가 표시됨</li>
+    </ul>
+    <h4>훅 사용자라면 주의</h4>
+    <p>툴 input을 편집하는 훅을 쓰고 있다면, 내장 safety check 종료 후 동작 변화에 대한 경고가 추가로 뜸. 훅 로직 점검 필요.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Permission Prompt Wait on Unsent Message — 2026. 12. 8. -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⏸️</span>
+    <div class="card-title">
+      <h3>미전송 메시지 있으면 권한 팝업 대기 — 보내거나 지워야 답할 수 있음<span class="new-dot"></span></h3>
+      <p>권한 승인 요청이 뜰 때 입력 중인 메시지가 있으면 먼저 처리하라고 기다려줌. 실수로 승인 눌러서 메시지 날리는 거 방지.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">UX</span><span class="date">2026. 12. 8. · v2.1.339</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이렇게 동작함</h4>
+    <p>권한 확인 프롬프트나 질문이 뜰 때, 아직 보내지 않은 메시지가 입력창에 있으면 세 가지 선택지가 주어짐:</p>
+    <ul>
+      <li><strong>전송</strong> — 입력 중인 메시지 먼저 보내기</li>
+      <li><strong>지우기</strong> — 입력창 비우고 권한 팝업 답하기</li>
+      <li><strong>Ctrl+S</strong> — 임시 보관(stash)하고 나중에 복원</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Remote Control 기본 활성화 방식 변경 — 2026. 12. 8. -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔒</span>
+    <div class="card-title">
+      <h3>Remote Control 기본 시작 방식 변경 — 터미널에서 먼저 확인해야 켜짐<span class="new-dot"></span></h3>
+      <p>Remote Control이 자동으로 켜지는 대신, 터미널에서 사용자에게 먼저 묻도록 변경됨. 관리자는 MDM·managed-settings.json으로 기본값 강제 가능.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">보안</span><span class="tag tag-blue">Remote Control</span><span class="date">2026. 12. 8. · v2.1.339</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 달라졌어?</h4>
+    <ul>
+      <li>이전: Remote Control이 조건 맞으면 자동 활성화</li>
+      <li>이후: 터미널에서 사용자 확인 후 활성화</li>
+    </ul>
+    <h4>관리자 설정</h4>
+    <p><code>remoteControlAtStartup</code>을 MDM 또는 <code>managed-settings.json</code>에 설정하면 여전히 자동으로 켤 수 있음.</p>
+    <h4>비활성화 설정 변경 주의</h4>
+    <p><code>disableRemoteControl: true</code>를 설정 파일에서 제거해야 Remote Control을 다시 쓸 수 있음. 이전에 꺼놨던 분들은 확인 필요.</p>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># managed-settings.json — 관리자가 자동 활성화</span>
+{
+  <span class="c-g">"remoteControlAtStartup"</span>: <span class="c-b">true</span>
+}</pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 플러그인 자동 리로드 — 2026. 12. 8. -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔌</span>
+    <div class="card-title">
+      <h3>플러그인 설치 후 열린 세션 자동 리로드 — /reload-plugins 없이도 바로 적용<span class="new-dot"></span></h3>
+      <p>새 플러그인을 설치하면 현재 열려 있는 세션들이 알아서 리로드해줌. 이제 명령어 칠 필요도, 세션 재시작할 필요도 없음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">플러그인</span><span class="tag tag-green">실용적</span><span class="date">2026. 12. 8. · v2.1.339</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이전 vs 이후</h4>
+    <ul>
+      <li><strong>이전</strong>: 플러그인 설치 후 <code>/reload-plugins</code> 명령어 치거나 세션 재시작해야 적용됨</li>
+      <li><strong>이후</strong>: 설치 완료되면 열려 있는 세션이 자동으로 플러그인 로드</li>
+    </ul>
+    <h4>설치 방식도 개선</h4>
+    <p><code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code> 명령어를 치면 상세 화면 열지 않고 바로 사용자 스코프로 설치됨. 클릭 한 번 아끼는 거.</p>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 마켓플레이스에서 바로 설치 → 열린
+
 <!-- v2.1.337 / v2.1.336 -->
 
 <div class="card" data-cat="auto">
@@ -14744,7 +14896,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.337'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.339'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

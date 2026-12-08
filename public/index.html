@@ -267,6 +267,153 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- lockedEffortLevel — 2026.12.9 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔒</span>
+    <div class="card-title">
+      <h3>lockedEffortLevel — 조직 에포트 수준 고정<span class="new-dot"></span></h3>
+      <p>어드민이 관리형 설정에서 에포트 레벨을 잠가두면, 팀원 누구도 바꿀 수 없음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">엔터프라이즈</span><span class="date">2026.12.9 · v2.1.340</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 필요해?</h4>
+    <p>팀마다 에포트 수준이 달라지면 비용 예측이 어려워짐. <code>lockedEffortLevel</code>을 설정하면 조직 전체 에포트를 어드민이 강제로 고정할 수 있어서 비용 관리가 훨씬 쉬워져.</p>
+    <h4>설정 예시 (managed settings)</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 조직 관리형 설정 파일에 추가</span>
+<span class="c-g">lockedEffortLevel</span><span class="c-p">:</span> <span class="c-b">high</span>
+
+<span class="c-d"># 이후 팀원이 /effort로 바꾸려 해도 차단됨</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Google sign-in for Vertex AI — 2026.12.9 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔑</span>
+    <div class="card-title">
+      <h3>Vertex AI 조직 Google 로그인 — gcloud 크리덴셜 없이 /login에서 바로<span class="new-dot"></span></h3>
+      <p>Vertex AI + 엔터프라이즈 어드민 콘솔로 관리되는 조직은 이제 /login에서 Google 계정으로 바로 로그인할 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-blue">Vertex AI</span><span class="tag tag-purple">엔터프라이즈</span><span class="date">2026.12.9 · v2.1.340</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 달라졌어?</h4>
+    <p>기존에는 Vertex AI 쓰려면 <code>gcloud auth</code>로 직접 크리덴셜을 설정해야 했음. 이제 Anthropic 엔터프라이즈 어드민 콘솔에서 관리되는 조직이라면, <code>/login</code>에서 Google 계정 로그인 한 번으로 끝.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-p">/login</span>
+<span class="c-d"># → "Google로 로그인" 옵션 선택</span>
+<span class="c-d"># gcloud 설정 없어도 Vertex AI 연결 완료</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Computer Use 백그라운드 모드 macOS 15 — 2026.12.9 -->
+<div class="card featured" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🖥️</span>
+    <div class="card-title">
+      <h3>Computer Use 백그라운드 모드 — Mac 쓰면서 Claude도 같이 쓴다<span class="new-dot"></span></h3>
+      <p>macOS 15 이상에서 Computer Use가 이제 백그라운드로 작동함. Claude가 클릭하는 동안 내가 Mac을 계속 써도 돼.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-red">자주쓰임</span><span class="tag tag-purple">Computer Use</span><span class="date">2026.12.9 · v2.1.340</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 큰 변화야?</h4>
+    <p>기존 Computer Use는 Claude가 마우스·키보드를 점령해서 작업하는 동안 내가 Mac을 쓸 수 없었음. macOS 15부터는 백그라운드에서 Claude가 앱을 조종하는 동안 나는 다른 작업을 계속할 수 있어.</p>
+    <h4>예전 방식으로 돌아가려면?</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-p">/config</span>
+<span class="c-d"># → "How Claude uses the apps you allow" 항목에서</span>
+<span class="c-d"># 포어그라운드 모드로 변경 가능</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Auto Mode MCP 브라우저 액션 차단 — 2026.12.9 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🛡️</span>
+    <div class="card-title">
+      <h3>Auto Mode MCP 브라우저 액션 차단 — 허용 규칙 있어도 안전 체크가 우선<span class="new-dot"></span></h3>
+      <p>Auto Mode 안전 체크가 MCP 서버의 Playwright 클릭 같은 브라우저·시뮬레이터 액션을 플래그하면, allow 규칙이 있어도 차단됨.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Auto Mode</span><span class="tag tag-blue">MCP</span><span class="date">2026.12.9 · v2.1.340</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>왜 이렇게 바뀌었어?</h4>
+    <p>MCP 서버가 Playwright 등으로 브라우저를 조종하는 액션은 외부에서 악의적 콘텐츠를 주입할 수 있는 경로가 될 수 있음. Auto Mode 안전 체크가 위험하다고 판단하면, 기존에 설정된 allow 규칙과 무관하게 차단해서 prompt injection 공격 경로를 막아.</p>
+    <h4>영향받는 케이스</h4>
+    <ul>
+      <li>Playwright MCP 서버를 allow 규칙으로 허용해뒀던 경우</li>
+      <li>브라우저 자동화 MCP 툴을 Auto Mode에서 쓰던 경우</li>
+      <li>안전 체크가 의심스럽다고 판단하면 → 차단</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- mv 명령어 항상 확인 — 2026.12.9 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">📂</span>
+    <div class="card-title">
+      <h3>accept edits 모드에서 mv도 항상 확인 — 자동화 세션엔 allow 규칙 필요<span class="new-dot"></span></h3>
+      <p>파일 이동(mv) 명령도 이제 accept edits 모드에서 매번 승인을 물어봄. 헤드리스·백그라운드·예약 실행에선 allow 규칙을 직접 추가해야 해.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="tag tag-purple">권한</span><span class="date">2026.12.9 · v2.1.340</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 바뀐 거야?</h4>
+    <p>accept edits 모드에서 파일 이동(<code>mv</code>)이 조용히 실행되던 게 이제 매번 확인을 요청하는 방식으로 바뀜. 헤드리스·백그라운드·예약 실행 세션에서 mv를 써야 한다면 아래처럼 allow 규칙을 추가해야 계속 자동으로 돌아가.</p>
+    <h4>자동화 세션 설정 예시</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># CLAUDE.md 또는 설정에 추가</span>
+<span class="c-g">Bash(mv *)</span>
+
+<span class="c-d"># 특정 경로만 허용하려면</span>
+<span class="c-g">Bash(mv /workspace/* /output/*)</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 로그인 만료 시 세션 종료 — 2026.12.9 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⏱️</span>
+    <div class="card-title">
+      <h3>Team·Enterprise 로그인 만료 시 세션 종료 — 저장된 로그인으로 몰래 계속 안 됨<span class="new-dot"></span></h3>
+      <p>팀·엔터프라이즈 로그인이 만료되면 이제 대부분의 경우 세션이 멈춤. 저장된 Console 로그인으로 슬쩍 이어가던 동작이 차단돼.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">엔터프라이즈</span><span class="tag tag-red">보안</span><span class="date">2026.12.9 · v2.1.340</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>왜 중요해?</h4>
+    <p>기존에는 Team·Enterprise 로그인이 만료돼도 로컬에 저장된 Console 세션으로 조용히 계속 돌아갔음. 이제는 조직 로그인이 끊기면 세션도 같이 멈춰서, 조직 정책이 의도한 대로 접근 제어가 작동하게 됨.</p>
+    <h4>영향</h4>
+    <ul>
+      <li>장시간 무인 실행 세션은 로그인 갱신이 필요할 수 있음</li>
+      <li>예약 실행·백그라운드 작업에서 만료 경고 미리 확인 권장</li>
+      <li><code>/login</code>으로 세션 갱신 후 재시작</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 플러그인 마켓플레이스 업데이트 정책 변경 — 2026.12.9 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🛒</span>
+    <div class="card-title">
+      <h3>서드파티 마켓플레이스 플러그인 업데이트 정책 변경 — 새 버전·재설치 때만 반영<span class="new-dot"></span></h3>
+      <p>외부 마켓플레이스 플러그인 목록이 바뀌어도 이제
+
 <!-- Account Switch Warning — 2026. 12. 8. -->
 <div class="card" data-cat="core">
   <div class="card-header" onclick="toggle(this)">
@@ -14896,7 +15043,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.339'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.340'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

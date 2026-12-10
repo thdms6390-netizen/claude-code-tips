@@ -267,6 +267,159 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- customHeadersHelper — 2026. 12. 10. -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔑</span>
+    <div class="card-title">
+      <h3>customHeadersHelper — 게이트웨이 단기 토큰을 헤더에 자동 주입<span class="new-dot"></span></h3>
+      <p>모델 요청마다 커맨드를 실행해 HTTP 헤더를 동적으로 붙여주는 설정. 단기 토큰이 필요한 사내 게이트웨이에 딱 맞음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">게이트웨이</span><span class="tag tag-green">실용적</span><span class="date">2026. 12. 10. · v2.1.341</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭐야?</h4>
+    <p>기존 <code>headersHelper</code>는 MCP 서버 헤더용이었는데, <code>customHeadersHelper</code>는 Claude 모델로 가는 요청 자체에 헤더를 붙여줌. 짧게 만료되는 OAuth 토큰이나 사내 인증 헤더가 필요한 프록시·게이트웨이 환경에 유용해.</p>
+    <h4>설정 방법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># ~/.claude.json 또는 managed settings에 추가</span>
+{
+  <span class="c-p">"customHeadersHelper"</span>: <span class="c-g">"my-token-script.sh"</span>
+}
+
+<span class="c-d"># 스크립트는 헤더를 JSON으로 출력하면 됨</span>
+<span class="c-d"># 예: { "X-Auth-Token": "eyJhbGci..." }</span></pre>
+    <h4>언제 쓰면 좋아?</h4>
+    <ul>
+      <li>AWS SigV4나 사내 SSO처럼 요청마다 새 토큰이 필요한 경우</li>
+      <li>게이트웨이가 특정 커스텀 헤더를 요구할 때</li>
+      <li>기존 <code>headersHelper</code>로는 모델 요청에 헤더를 못 붙이던 상황</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 샌드박스 로그인 차단 + 허용 옵션 — 2026. 12. 10. -->
+<div class="card featured" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔒</span>
+    <div class="card-title">
+      <h3>샌드박스 명령어 — 저장된 로그인 기본 차단 + 허용 옵션 세분화<span class="new-dot"></span></h3>
+      <p>샌드박스에서 돌아가는 명령어가 SSH·클라우드 크리덴셜에 접근하지 못하게 기본 차단. 허용 범위는 직접 조절 가능해.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-red">보안</span><span class="tag tag-orange">자동화</span><span class="date">2026. 12. 10. · v2.1.341</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 바뀐 거야?</h4>
+    <p>샌드박스 안에서 실행되는 명령어들이 이제 저장된 SSH 키, AWS·GCP·Azure 로그인 같은 크리덴셜을 기본적으로 못 읽어. Claude가 샌드박스 명령을 통해 크리덴셜을 탈취하는 걸 원천 차단하는 거임.</p>
+    <h4>필요한 경우 허용하는 법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 특정 파일만 읽기 허용</span>
+{
+  <span class="c-p">"sandbox"</span>: {
+    <span class="c-p">"filesystem"</span>: {
+      <span class="c-p">"allowRead"</span>: [<span class="c-g">"~/.ssh/id_ed25519.pub"</span>]
+    }
+  }
+}
+
+<span class="c-d"># 크리덴셜 차단 완전히 끄기 (주의해서 사용)</span>
+{
+  <span class="c-p">"sandbox"</span>: {
+    <span class="c-p">"credentials"</span>: {
+      <span class="c-p">"preset"</span>: <span class="c-g">"none"</span>
+    }
+  }
+}</pre>
+    <h4>Desktop 어드민 주의사항</h4>
+    <ul>
+      <li>Claude Desktop에서는 텔레메트리 OFF 또는 서드파티 프로바이더 환경일 때만 차단이 활성화됨</li>
+      <li>관리형 설정에서 접근을 유지하려면 <code>sandbox.credentials.preset: "none"</code>을 명시해야 해</li>
+      <li><code>parentSettingsBehavior: "merge"</code> 없이 샌드박스 설정을 넣으면 샌드박스가 꺼짐에 주의</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 데모·백그라운드 세션 폴더 신뢰 확인 — 2026. 12. 10. -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">📂</span>
+    <div class="card-title">
+      <h3>데모·백그라운드 세션 — 폴더 신뢰 확인 추가<span class="new-dot"></span></h3>
+      <p>IS_DEMO 모드와 백그라운드 세션도 이제 폴더 신뢰 확인을 거쳐. 자동화 환경이라도 처음 열리는 폴더는 먼저 물어봄.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="tag tag-red">보안</span><span class="date">2026. 12. 10. · v2.1.341</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>왜 생긴 거야?</h4>
+    <p>데모 모드나 백그라운드 세션은 사람이 직접 확인 안 하고 돌아가는 경우가 많아. 근데 신뢰하지 않은 폴더에서 멋대로 실행되면 보안 문제가 생길 수 있으니까, 이제 여기서도 신뢰 확인을 넣은 거야.</p>
+    <h4>자동화 파이프라인에서 스킵하려면</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># ~/.claude.json에 해당 경로 미리 신뢰 처리</span>
+{
+  <span class="c-p">"projects"</span>: {
+    <span class="c-g">"/home/runner/my-project"</span>: {
+      <span class="c-p">"hasTrustDialogAccepted"</span>: <span class="c-b">true</span>
+    }
+  }
+}
+
+<span class="c-d"># Windows 경로도 / 슬래시로 써야 함</span>
+<span class="c-d"># "C:/Users/me/project" 형태로</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 서브모듈 워크트리 신뢰 확인 — 2026. 12. 10. -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🌿</span>
+    <div class="card-title">
+      <h3>서브모듈 워크트리 — 신뢰 안 한 저장소면 먼저 물어봄<span class="new-dot"></span></h3>
+      <p>서브모듈 같은 다른 저장소의 워크트리를 쓸 때 아직 신뢰 처리 안 됐으면 Claude가 먼저 확인하고 넘어감.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Worktrees</span><span class="tag tag-red">보안</span><span class="date">2026. 12. 10. · v2.1.341</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어떤 상황이야?</h4>
+    <p>메인 저장소는 신뢰했더라도, 서브모듈이나 연결된 다른 저장소의 워크트리는 별개로 신뢰 처리가 필요해. 이전엔 그냥 넘어갔는데 이제는 Claude가 "이 저장소 써도 돼?" 하고 먼저 물어봐.</p>
+    <h4>이게 왜 중요해?</h4>
+    <ul>
+      <li>공급망 공격처럼 외부 저장소가 악성 코드를 품고 있을 수 있음</li>
+      <li>의도치 않게 다른 프로젝트 파일을 건드리는 사고 예방</li>
+      <li>워크트리 여러 개 쓰는 환경일수록 더 중요한 체크포인트</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- claude -p 계정 전환 차단 — 2026. 12. 10. -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">👤</span>
+    <div class="card-title">
+      <h3>claude -p 계정 전환 차단 — 다른 계정 세션은 이제 멈춰서 물어봄<span class="new-dot"></span></h3>
+      <p>자동화 모드에서 다른 계정이나 API 키의 세션을 이어받으려 하면 이제 기본적으로 멈춤. 계속하려면 명시적으로 허용해야 해.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">CLI</span><span class="tag tag-red">보안</span><span class="date">2026. 12. 10. · v2.1.341</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 바뀐 거야?</h4>
+    <p><code>claude -p</code>로 자동화 세션을 돌릴 때, 현재 계정·API 키와 다른 세션을 이어받으려 하면 중간에 멈춰. 의도치 않은 계정 혼용 사고를 막는 거야 (단계적으로 롤아웃 중).</p>
+    <h4>계속 허용하고 싶으면</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 플래그로 명시적 허용</span>
+<span class="c-p">claude</span> <span class="c-o">-p</span> <span class="c-o">--allow-account-switch</span> <span class="c-g">"작업 내용"</span>
+
+<span class="c-d"># 환경변수로 전체 허용</span>
+<span class="c-p">export</span> <span class="c-b">CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG</span>=<span class="c-g">1</span></pre>
+    <h4>왜 이렇게 바꿨어?</h4>
+    <ul>
+      <li>CI/CD 파이프라인에서 계정이 뒤섞이는 사고 방지</li>
+      <li>의도치 않게 다른 사람 세션을 이어받아 과금되는 상황
+
 <!-- lockedEffortLevel — 2026.12.9 -->
 <div class="card" data-cat="auto">
   <div class="card-header" onclick="toggle(this)">
@@ -15043,7 +15196,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.340'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.341'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

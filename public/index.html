@@ -267,6 +267,184 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- /workflows 재개 — v2.1.345 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔄</span>
+    <div class="card-title">
+      <h3>워크플로우 중간에 멈춰도 — p키로 재개<span class="new-dot"></span></h3>
+      <p>/workflows에서 실패하거나 직접 멈춘 워크플로우를 p키 하나로 다시 돌릴 수 있음. 이미 끝난 에이전트는 다시 실행 안 함.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이런 상황에서 유용함</h4>
+    <ul>
+      <li>워크플로우 중간에 에러가 나서 멈춘 경우</li>
+      <li>직접 Ctrl+C로 중단했다가 다시 이어가고 싶은 경우</li>
+      <li>완료된 에이전트는 건너뛰고 나머지만 재실행</li>
+    </ul>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># /workflows 열고</span>
+<span class="c-p">/workflows</span>
+<span class="c-d"># 멈춘 워크플로우 선택 후 p 누르면 재개</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Shift-click 텍스트 선택 — v2.1.345 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🖱️</span>
+    <div class="card-title">
+      <h3>풀스크린 Shift-클릭 텍스트 선택 — 드래그 없이도 된다<span class="new-dot"></span></h3>
+      <p>풀스크린 모드에서 시작 지점 클릭 → 끝 지점 Shift-클릭으로 텍스트 선택 가능. Shift-클릭을 전달하는 터미널에서 작동.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">UI</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>사용법</h4>
+    <ul>
+      <li>선택 시작 지점을 클릭</li>
+      <li>선택 끝 지점을 Shift+클릭</li>
+      <li>드래그 없이 넓은 범위도 편하게 선택 가능</li>
+    </ul>
+    <p>⚠️ Shift-클릭 이벤트를 Claude Code로 전달하는 터미널에서만 작동함.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Fast Mode 크레딧 소진 안내 — v2.1.345 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⚡</span>
+    <div class="card-title">
+      <h3>Fast Mode 크레딧 차감 안내 — 시작할 때 + /fast에서 알려줌<span class="new-dot"></span></h3>
+      <p>구독자가 Fast Mode를 켜면 사용 크레딧에서 차감된다는 사실을 시작 시와 /fast 명령어에서 바로 알려줌. 조용히 사라지는 크레딧 없음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Fast Mode</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어디서 알려주냐</h4>
+    <ul>
+      <li>Fast Mode가 켜진 상태로 세션 시작할 때</li>
+      <li><code>/fast</code> 명령어 실행할 때</li>
+    </ul>
+    <p>크레딧 소진이 걱정되면 미리 확인하고 끄면 됨.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 암호분석 플래그 시 자동 모델 전환 — v2.1.345 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔀</span>
+    <div class="card-title">
+      <h3>암호분석 안전 플래그 → 자동 모델 전환<span class="new-dot"></span></h3>
+      <p>메시지가 암호분석으로 플래그되면 Fable 5.2는 Fable 5.1로, Opus 5.5는 Opus 5로 자동 전환. 차단 대신 계속 이어갈 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">보안</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>동작 방식</h4>
+    <ul>
+      <li>Fable 5.2 사용 중 → 암호분석 플래그 → Fable 5.1로 자동 전환</li>
+      <li>Opus 5.5 사용 중 → 암호분석 플래그 → Opus 5로 자동 전환</li>
+      <li>세션이 끊기지 않고 더 안전한 모델로 이어짐</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Workforce Identity / Entra ID 로그인 — v2.1.345 -->
+<div class="card featured" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🏢</span>
+    <div class="card-title">
+      <h3>Workforce Identity · Entra ID — /login에서 바로 로그인<span class="new-dot"></span></h3>
+      <p>Vertex AI(Workforce Identity)와 Foundry(Microsoft Entra ID)를 /login에서 직접 인증 가능. gcloud나 az 명령어 없이 Enterprise Admin Console 관리 조직이면 바로 됨.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-blue">엔터프라이즈</span><span class="tag tag-red">자주쓰임</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>지원 플랫폼</h4>
+    <ul>
+      <li><strong>Vertex AI</strong> — Workforce Identity 로그인</li>
+      <li><strong>Azure AI Foundry</strong> — Microsoft Entra ID 로그인</li>
+    </ul>
+    <h4>조건</h4>
+    <ul>
+      <li>Anthropic Enterprise Admin Console에서 관리되는 조직이어야 함</li>
+      <li>⚠️ Workforce Identity 관리자라면: 업데이트 전에 <code>/gateway-sign-in/callback</code>으로 끝나는 리다이렉트 주소를 IdP에 등록해야 함</li>
+    </ul>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-p">/login</span>
+<span class="c-d"># Workforce Identity 또는 Entra ID 선택</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- permissions.webFetchAllowRulesSkipAsk — v2.1.345 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🌐</span>
+    <div class="card-title">
+      <h3>webFetchAllowRulesSkipAsk — 허용 사이트는 묻지 않고 바로 가져오기<span class="new-dot"></span></h3>
+      <p>관리형 설정에서 켜면, 다른 규칙이 "모든 웹 가져오기를 물어봐"라고 해도 허용 목록에 있는 사이트는 그냥 가져옴.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-orange">자동화</span><span class="tag tag-purple">관리형 설정</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이럴 때 쓰는 거</h4>
+    <ul>
+      <li>전체 웹 가져오기는 물어보도록 정책을 걸어두고</li>
+      <li>특정 사이트(예: 사내 API, 공식 docs)는 팝업 없이 바로 통과시키고 싶을 때</li>
+    </ul>
+    <h4>설정 예시 (managed settings)</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># managed settings에 추가</span>
+<span class="c-g">permissions</span>:
+  <span class="c-g">webFetchAllowRulesSkipAsk</span>: <span class="c-b">true</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- sandbox.allowManagedExcludedCommandsOnly — v2.1.345 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔒</span>
+    <div class="card-title">
+      <h3>allowManagedExcludedCommandsOnly — 샌드박스 예외 명령어 관리자만 추가<span class="new-dot"></span></h3>
+      <p>이 설정 켜면 샌드박스에서 제외할 명령어를 관리자만 지정할 수 있음. 사용자가 맘대로 예외 추가하는 거 차단.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">보안</span><span class="tag tag-purple">관리형 설정</span><span class="date">2026.12.11 · v2.1.345</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 필요하냐</h4>
+    <ul>
+      <li>조직에서 샌드박스 예외 목록을 중앙 관리하고 싶을 때</li>
+      <li>사용자가 보안 정책을 우회해서 명령어를 추가하는 걸 막고 싶을 때</li>
+    </ul>
+    <h4>설정 예시 (managed settings)</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-g">sandbox</span>:
+  <span class="c-g">allowManagedExcludedCommandsOnly</span>: <span class="c-b">true</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 훅에 model·context_window 정보 추가 — v2.1.345 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🪝</span>
+    <div class="card-title">
+      <h3>훅
+
 <!-- customHeadersHelper — 2026. 12. 10. -->
 <div class="card" data-cat="dev">
   <div class="card-header" onclick="toggle(this)">
@@ -15196,7 +15374,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.341'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.345'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

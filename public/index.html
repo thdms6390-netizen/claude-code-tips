@@ -267,6 +267,160 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- /eval-builder — 2026.12.15 -->
+<div class="card featured" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🧪</span>
+    <div class="card-title">
+      <h3>/eval-builder — 내 PR로 코드 리뷰 기준 직접 테스트<span class="new-dot"></span></h3>
+      <p>과거 PR에 REVIEW.md를 적용해보고 리뷰 품질이 좋아지는지 바로 확인할 수 있음. 유료 플랜 베타.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">코드리뷰</span><span class="tag tag-green">실용적</span><span class="date">2026.12.15 · v2.1.347</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 뭐야?</h4>
+    <p>REVIEW.md를 수정하고 "이 기준이 실제로 효과 있나?" 싶을 때, 과거 PR들을 샘플로 돌려볼 수 있는 명령어야. 기준 바꿔가면서 결과 비교하면 훨씬 정교하게 튜닝할 수 있음.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 베타 기능 — 유료 Claude 플랜 필요</span>
+<span class="c-p">/eval-builder</span>
+<span class="c-d"># 과거 PR 목록 보여주고, 선택하면 현재 REVIEW.md로 리뷰 실행</span>
+<span class="c-d"># 기준 변경 전후 결과 비교 가능</span></pre>
+    <h4>이럴 때 써봐</h4>
+    <ul>
+      <li>REVIEW.md 처음 작성하고 효과 확인하고 싶을 때</li>
+      <li>리뷰 기준 변경 후 과거 PR 대비 품질 비교할 때</li>
+      <li>팀 리뷰 가이드라인 세팅 초기에 반복 테스트할 때</li>
+    </ul>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Auto Mode 차단 시 허용 프롬프트 — 2026.12.15 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🚦</span>
+    <div class="card-title">
+      <h3>Auto Mode 차단 후 허용 프롬프트 — Ctrl+X Y/O로 바로 처리<span class="new-dot"></span></h3>
+      <p>Auto Mode가 막아서 Claude가 멈췄을 때, 그 자리에서 "항상 허용" 또는 "한 번만 허용"을 선택할 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Auto Mode</span><span class="tag tag-red">자주쓰임</span><span class="date">2026.12.15 · v2.1.347</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어떻게 달라졌어?</h4>
+    <p>Auto Mode가 어떤 명령을 차단해서 Claude가 멈출 때, 이제 그 화면에서 바로 허용 여부를 결정할 수 있어. 별도 설정 파일 안 건드려도 됨.</p>
+    <ul>
+      <li><strong>Ctrl+X Y</strong> — 항상 허용 (allow rule에 추가됨)</li>
+      <li><strong>Ctrl+X O</strong> — 이번 한 번만 허용</li>
+    </ul>
+    <h4>단축키</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># Auto Mode가 명령을 차단해 Claude가 멈췄을 때</span>
+<span class="c-b">Ctrl+X Y</span>  <span class="c-d"># 항상 허용 — allow rule 자동 추가</span>
+<span class="c-b">Ctrl+X O</span>  <span class="c-d"># 이번 한 번만 허용</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- inferenceIdpOidc 디바이스 관리 로그인 — 2026.12.15 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🏢</span>
+    <div class="card-title">
+      <h3>inferenceIdpOidc — 디바이스 관리로 회사 IdP 로그인<span class="new-dot"></span></h3>
+      <p>관리형 설정에 inferenceIdpOidc + ANTHROPIC_BASE_URL 세팅하면, 별도 apiKeyHelper 스크립트 없이 회사 ID 프로바이더로 바로 로그인.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">엔터프라이즈</span><span class="tag tag-orange">자동화</span><span class="date">2026.12.15 · v2.1.347</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 좋아?</h4>
+    <p>기존에는 회사 게이트웨이 연동할 때 <code>apiKeyHelper</code> 셸 스크립트를 따로 짜야 했는데, 이제 관리형 설정 두 줄이면 끝. MDM으로 배포된 기기에서 직원들이 별도 설정 없이 회사 IdP로 인증할 수 있음.</p>
+    <h4>설정 방법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 관리형 설정 파일에 추가 (managed_settings.json 등)</span>
+{
+  <span class="c-g">"inferenceIdpOidc"</span>: {
+    <span class="c-g">"issuer"</span>: <span class="c-g">"https://your-idp.example.com"</span>,
+    <span class="c-g">"clientId"</span>: <span class="c-g">"your-client-id"</span>
+  },
+  <span class="c-g">"ANTHROPIC_BASE_URL"</span>: <span class="c-g">"https://your-gateway.example.com"</span>
+}</pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- MCP Tasks 확대 — 2026.12.15 -->
+<div class="card" data-cat="dev">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⚙️</span>
+    <div class="card-title">
+      <h3>MCP Tasks — Fork·서브에이전트·클라우드 전 환경으로 확대<span class="new-dot"></span></h3>
+      <p>오래 걸리는 MCP 툴 콜(Tasks)을 이제 Fork, VS Code·Desktop 서브에이전트, Bedrock·Vertex·Foundry에서도 쓸 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-blue">MCP</span><span class="tag tag-orange">자동화</span><span class="date">2026.12.15 · v2.1.347</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>뭐가 달라졌어?</h4>
+    <p>MCP Tasks(장시간 실행 툴 콜)가 이전엔 일부 환경에서만 됐는데, 이제 거의 모든 환경으로 확대됐어. Fork 세션이나 클라우드 플랫폼에서 돌리는 서브에이전트도 MCP Tasks 사용 가능.</p>
+    <ul>
+      <li>✅ Fork 세션</li>
+      <li>✅ VS Code · Claude Desktop 서브에이전트</li>
+      <li>✅ Bedrock · Vertex · Foundry</li>
+      <li>❌ <code>claude -p</code> (비대화형)는 미지원</li>
+    </ul>
+    <h4>끄고 싶으면</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># MCP Tasks 완전히 비활성화</span>
+<span class="c-b">CLAUDE_CODE_DISABLE_MCP_TASKS</span>=<span class="c-g">1</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- /desktop 명령어 — 2026.12.15 -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🖥️</span>
+    <div class="card-title">
+      <h3>/desktop — API 키·Console 계정으로도 Desktop 앱 연결<span class="new-dot"></span></h3>
+      <p>API 키나 Console 계정으로 로그인한 상태에서도 /desktop으로 현재 세션을 Claude Desktop으로 옮길 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Desktop</span><span class="tag tag-green">실용적</span><span class="date">2026.12.15 · v2.1.347</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어떻게 써?</h4>
+    <p>터미널에서 작업하다가 Desktop GUI로 이어가고 싶을 때 쓰면 돼. 세션 복사 전에 확인 프롬프트가 먼저 뜨니까 실수로 넘어가는 일도 없음.</p>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 현재 세션을 Claude Desktop으로 복사</span>
+<span class="c-p">/desktop</span>
+
+<span class="c-d"># 터미널에서 Desktop 앱 바로 열기</span>
+<span class="c-p">claude</span> <span class="c-o">--desktop</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Enterprise Admin Console 로그인 만료 경고 — 2026.12.15 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⏰</span>
+    <div class="card-title">
+      <h3>Enterprise Admin Console 로그인 만료 D-7 경고<span class="new-dot"></span></h3>
+      <p>만료 7일 전부터 시작할 때마다 경고가 뜨고, claude -p 의 stderr와 claude auth status에서도 날짜를 확인할 수 있음.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">엔터프라이즈</span><span class="tag tag-green">실용적</span><span class="date">2026.12.15 · v2.1.347</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어디서 확인해?</h4>
+    <ul>
+      <li><strong>시작 화면</strong> — 만료 7일 전부터 경고 메시지 표시</li>
+      <li><strong>claude -p stderr</strong> — 자동화 파이프라인에서도 감지 가능</li>
+      <li><strong>claude auth status</strong> — 만료 날짜 직접 확인</li>
+    </ul>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 로그인 만료일 확인</span>
+<span class="c-p">claude</span> <span class="c-o">auth status</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.347" target="_blank">릴리
+
 <!-- sandbox.allowNewRepositories — 2026.12.12 -->
 <div class="card" data-cat="auto">
   <div class="card-header" onclick="toggle(this)">
@@ -15527,7 +15681,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.346'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.347'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 

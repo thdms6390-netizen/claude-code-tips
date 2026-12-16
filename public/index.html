@@ -267,6 +267,153 @@
 </div>
 
 <!-- AUTO_INSERT_MARKER -->
+<!-- UserPromptSubmit 훅 attachments — 2026.12.16 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">📎</span>
+    <div class="card-title">
+      <h3>UserPromptSubmit 훅에 attachments 추가 — 첨부 파일 정보도 훅에서 받기<span class="new-dot"></span></h3>
+      <p>프롬프트와 함께 보낸 이미지·문서 목록이 훅 입력에 포함돼. 각 이미지엔 파일 경로도 같이 옴.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Hooks</span><span class="date">2026.12.16 · v2.1.348</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 좋냐면</h4>
+    <p>기존엔 <code>UserPromptSubmit</code> 훅이 텍스트 프롬프트만 받을 수 있었는데, 이제 사용자가 같이 첨부한 이미지·문서 파일 목록도 받을 수 있음. 첨부 파일 종류에 따라 훅 동작을 다르게 하거나, 파일 경로를 로깅하는 데 쓸 수 있어.</p>
+    <h4>훅 입력 예시</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># UserPromptSubmit 훅이 받는 JSON 구조</span>
+{
+  <span class="c-g">"prompt"</span>: <span class="c-g">"이 이미지 분석해줘"</span>,
+  <span class="c-g">"attachments"</span>: [
+    {
+      <span class="c-g">"type"</span>: <span class="c-g">"image"</span>,
+      <span class="c-g">"path"</span>: <span class="c-g">"/tmp/screenshot.png"</span>
+    },
+    {
+      <span class="c-g">"type"</span>: <span class="c-g">"document"</span>,
+      <span class="c-g">"path"</span>: <span class="c-g">"/tmp/report.pdf"</span>
+    }
+  ]
+}</pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- 풀스크린 텍스트 선택·링크 열기 단축키 — 2026.12.16 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⌨️</span>
+    <div class="card-title">
+      <h3>풀스크린 Shift+Left · Ctrl+] 단축키 — 텍스트 선택하고 링크 열기<span class="new-dot"></span></h3>
+      <p>빈 프롬프트에서 Shift+Left 누르면 텍스트 선택 커서가 생기고, Ctrl+]로 커서 아래 링크를 바로 열 수 있어.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">풀스크린</span><span class="tag tag-green">실용적</span><span class="date">2026.12.16 · v2.1.348</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>단축키 정리</h4>
+    <ul>
+      <li><code>Shift+Left</code> — 빈 프롬프트 상태에서 누르면 화면 텍스트 선택 모드 진입</li>
+      <li><code>Ctrl+]</code> — 커서 아래에 있는 링크(URL)를 브라우저로 바로 열기</li>
+    </ul>
+    <h4>언제 쓰냐면</h4>
+    <p>풀스크린 TUI에서 마우스 없이 Claude 응답 텍스트를 선택하거나, 응답 안에 포함된 URL을 키보드만으로 열고 싶을 때 유용함. 특히 SSH 환경처럼 마우스 쓰기 불편한 상황에서 꿀.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP — 2026.12.16 -->
+<div class="card" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔧</span>
+    <div class="card-title">
+      <h3>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP — 설정 파일 깨져도 자동 복구<span class="new-dot"></span></h3>
+      <p>이 환경변수 켜두면 <code>~/.claude.json</code>이 손상됐을 때 가장 최근 정상 백업으로 자동 복원하고 계속 실행돼.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">환경변수</span><span class="tag tag-green">실용적</span><span class="date">2026.12.16 · v2.1.348</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>이게 왜 필요하냐면</h4>
+    <p>기존에는 <code>~/.claude.json</code>이 손상되면 <code>claude -p</code>가 그냥 종료됐음. 자동화 파이프라인 돌리다가 설정 파일이 깨지면 작업 전체가 멈추는 상황이 생겼는데, 이제는 백업에서 자동 복원하고 계속 진행할 수 있어.</p>
+    <h4>사용법</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># 환경변수 설정 후 실행</span>
+<span class="c-b">export</span> <span class="c-g">CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</span>=<span class="c-g">1</span>
+<span class="c-p">claude -p</span> <span class="c-o">"작업 시작해줘"</span>
+
+<span class="c-d"># 또는 인라인으로</span>
+<span class="c-g">CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP=1</span> <span class="c-p">claude -p</span> <span class="c-o">"작업 시작해줘"</span></pre>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- claude -p 관리형 훅 실패 경고 — 2026.12.16 -->
+<div class="card" data-cat="auto">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">⚠️</span>
+    <div class="card-title">
+      <h3>관리형 훅 실패 시 stderr 경고 — 훅이 조용히 스킵되는 거 이제 알 수 있음<span class="new-dot"></span></h3>
+      <p>managed hook이 실행 안 되거나 타임아웃·잘못된 JSON을 반환하면서 <code>claude -p</code>가 계속 진행할 때 stderr에 경고가 떠.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">Hooks</span><span class="tag tag-orange">자동화</span><span class="date">2026.12.16 · v2.1.348</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>어떤 상황에서 뜨냐면</h4>
+    <ul>
+      <li>managed hook 프로세스가 실행에 실패했을 때</li>
+      <li>훅이 타임아웃됐을 때</li>
+      <li>훅이 파싱 불가능한 잘못된 JSON을 반환했을 때</li>
+    </ul>
+    <p>위 상황에서 <code>claude -p</code>가 그냥 계속 실행될 경우 stderr에 경고 메시지가 출력돼. Windows에서는 텍스트 출력 + 터미널 환경일 때만 동작함.</p>
+    <h4>이게 왜 중요하냐면</h4>
+    <p>기존엔 훅이 조용히 실패해도 파이프라인이 그대로 진행돼서 "훅이 적용됐는지 아닌지" 알 방법이 없었음. 이제는 stderr를 모니터링하면 훅 실패를 감지할 수 있어.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- /code-review Opus 5.5·Fable 버그 집중 — 2026.12.16 -->
+<div class="card featured" data-cat="cmd">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🔍</span>
+    <div class="card-title">
+      <h3>/code-review 버그·위반 집중 모드 — 사소한 지적은 숨기고 진짜 문제만<span class="new-dot"></span></h3>
+      <p>Opus 5.5·Fable 모델에서 max effort 미만으로 리뷰하면 이제 놓친 버그 위주로만 보고하고 minor 항목은 기본으로 숨겨져. <code>--include-nits</code>로 다시 볼 수 있어.</p>
+      <div class="card-tags"><span class="tag tag-pink">NEW</span><span class="tag tag-purple">코드 리뷰</span><span class="tag tag-red">자주쓰임</span><span class="date">2026.12.16 · v2.1.348</span></div>
+    </div>
+    <span class="card-arrow">›</span>
+  </div>
+  <div class="card-body">
+    <h4>바뀐 동작</h4>
+    <ul>
+      <li>터미널·클라우드에서 Opus 5.5 / Fable 모델 + max effort 미만 → 버그·위반 항목만 표시, 사소한 지적은 숨김</li>
+      <li>pre-existing 이슈도 기본으로 숨겨짐</li>
+    </ul>
+    <h4>숨긴 항목 다시 보려면</h4>
+<pre class="code"><button class="cp" onclick="copyCode(this)">복사</button><span class="c-d"># nit(사소한 지적)도 포함해서 보기</span>
+<span class="c-p">/code-review</span> <span class="c-o">--include-nits</span>
+
+<span class="c-d"># 기존에 있던 문제들도 포함해서 보기</span>
+<span class="c-p">/code-review</span> <span class="c-o">--include-pre-existing</span>
+
+<span class="c-d"># 둘 다</span>
+<span class="c-p">/code-review</span> <span class="c-o">--include-nits --include-pre-existing</span></pre>
+    <h4>왜 이렇게 바꿨냐면</h4>
+    <p>일반적인 리뷰 세션에서 "들여쓰기 맞춰" 같은 nit이 쏟아지면 정작 중요한 버그를 놓치기 쉬웠음. 이제 기본값이 "진짜 문제"에 집중하도록 바뀌어서 리뷰 노이즈가 확 줄어.</p>
+    <p class="release-link"><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.348" target="_blank">릴리즈 노트 보기 →</a></p>
+  </div>
+</div>
+
+<!-- Auto Memory MEMORY.md 동작 변경 — 2026.12.16 -->
+<div class="card" data-cat="core">
+  <div class="card-header" onclick="toggle(this)">
+    <span class="card-icon">🧠</span>
+    <div class="card-title">
+      <h3>Auto Memory MEMORY.md — 이제 "지시"가 아닌 "참고"로<span class="new-dot"></span></h3>
+      <p>MEMORY.md가 더 이상 Claude가 반드시 따라야 할 지시가 아니야. 엄격한 규칙은 CLAUDE.md에 넣어야 해.</p>
+      <div class="card-tags"><span class="tag tag-pink">변경
+
 <!-- /eval-builder — 2026.12.15 -->
 <div class="card featured" data-cat="cmd">
   <div class="card-header" onclick="toggle(this)">
@@ -15681,7 +15828,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 });
 
 // ==================== AUTO UPDATE ====================
-const KNOWN_VERSION = 'v2.1.347'; // 현재 페이지에 반영된 버전
+const KNOWN_VERSION = 'v2.1.348'; // 현재 페이지에 반영된 버전
 const KNOWN_BLOG_DATE = '2026-07-24'; // 블로그 글 반영 기준일
 const LAST_UPDATE = '2026-06-02T00:07:41Z'; // 루틴 마지막 실행 시간 (UTC)
 
